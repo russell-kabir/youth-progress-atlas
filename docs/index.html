@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress and Youth Data Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk calm; the finding first, sources always one click away.
+   IDEA: a survey atlas — each book is a sheet, each indicator a mapped route through time.
+   PICTURE: one large live line chart (or ranked bars) per indicator, Japan always one tap away.
+   COLOUR/TYPE: survey-map card — sea, land, contour brown, magenta route; Overpass throughout.
+   LAYOUT: legend-panel index on the left, chart sheet on the right; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e6efe9);--mute:light-dark(#4f6470,#9fb3ba);--brown:light-dark(#a8551b,#e09a62);--mag:light-dark(#d6127e,#ff5fae);--line:light-dark(#d9dccb,#23404c);--card:light-dark(#ffffff,#11262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brown)}h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.fig{position:relative;min-height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<style>
+.top{background:var(--sea);border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;max-width:22ch}
+.lede{max-width:70ch;margin:14px 0 0;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}
+.fact{background:var(--bg);border-radius:10px;padding:12px 14px}
+.fact b{display:block;font-size:28px;font-weight:800;color:var(--brown)}
+.fact span{font-size:14px;color:var(--mute)}
+</style>
+<header class="band top"><div class="wrap">
+<h1>The data behind three books on progress and youth, in one place</h1>
+<p class="lede">No unified explorer exists for <i>The Better Angels of Our Nature</i> (2011), <i>Enlightenment Now</i> (2018) and <i>The Anxious Generation</i> (2024). Our World in Data hosts most of Pinker's series; Haidt and Rausch keep theirs in per-chapter online supplements and collaborative-review docs. This atlas maps both, charts the openly licensed series directly, and puts Japan beside the US in every view where data exist.</p>
+<div class="facts" id="facts"><div class="fact"><b id="f1">23</b><span>series charted here, from OWID's open GitHub archive</span></div><div class="fact"><b id="f2">—</b><span>further sources mapped to chapters, with links</span></div><div class="fact"><b>CC BY</b><span>licence of the charted data; cite the original source shown under each chart</span></div></div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{position:sticky;top:12px}
+@media(max-width:900px){.panel{position:static;order:2}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.list{list-style:none;margin:0;padding:0;max-height:62vh;overflow:auto;border-top:1px solid var(--line)}
+@media(max-width:900px){.list{max-height:320px}}
+.list li button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:8px;min-height:44px}
+.list li button[aria-current=true]{background:var(--sea)}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--mag)}
+.dot.ext{background:none;border:2px solid var(--brown)}
+.list small{display:block;color:var(--mute);font-size:13px}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<main class="band"><div class="wrap main">
+<aside class="panel" aria-label="Indicator index">
+<div class="chips" id="books"></div>
+<input class="search" id="q" type="search" placeholder="Search indicators, chapters, sources" aria-label="Search">
+<ul class="list" id="list"></ul>
+<p class="legend"><span class="dot" style="display:inline-block;margin:0 4px 0 0"></span>charted here &nbsp; <span class="dot ext" style="display:inline-block;margin:0 4px 0 0"></span>source mapped, opens elsewhere</p>
+</aside>
+
+<style>
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px)}
+.meta{font-size:14px;color:var(--brown);font-weight:600}
+.sheet h2{font-size:clamp(24px,3vw,34px);margin:6px 0 8px}
+.claim{margin:0 0 12px;max-width:70ch}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.ctrl select,.ctrl button{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;min-height:44px}
+.ent{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 6px 6px 12px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.ent i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ent button{border:0;background:none;min-height:30px;min-width:30px;cursor:pointer;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--brown);padding-left:10px;margin:12px 0 0;max-width:75ch}
+.src{font-size:14px;margin-top:10px}
+.bars{display:grid;gap:4px;max-height:520px;overflow:auto}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:13px}
+.bar div{height:14px;background:var(--mag);border-radius:0 4px 4px 0}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
+.ext-card a.go{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none}
+.status{font-size:14px;color:var(--mute)}
+</style>
+<section class="sheet" id="sheet" aria-live="polite"><p class="status" id="status">Loading 23 series (about 600 KB)…</p></section>
+</div></main>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.band.alt{background:var(--sea)}
+.band h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cols div{background:var(--bg);border-radius:10px;padding:14px 16px}
+.cols h3{font-size:18px;margin-bottom:6px}
+</style>
+<section class="band alt"><div class="wrap">
+<h2>Where every source lives, book by book</h2>
+<p style="max-width:70ch">Charted series sit beside sources that cannot be embedded here (CDC, SAMHSA, Pew, PISA microdata, Haidt's per-chapter sheets). Filter the index above by book; this table is the full ledger.</p>
+<div class="scroll"><table class="tbl stack" id="ledger"><thead><tr><th>Book</th><th>Chapter</th><th>Indicator</th><th>Source</th><th>Here?</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Caveats worth carrying into any post</h2>
+<div class="cols">
+<div><h3>Prehistoric violence is the softest series</h3><p>The ethnographic and skeletal estimates in <i>Better Angels</i> Ch. 2 are single-site figures. Critics argue sampling favours massacre sites; OWID's own data review explains how each source was checked.</p></div>
+<div><h3>Trends since the books were written</h3><p>Conflict deaths rose again after 2020 and the extreme-poverty line moved to $3.00 (2021 PPP). Treat this archive as the books' vintage; pull current values from OWID's live charts.</p></div>
+<div><h3>A data-quality catch</h3><p>The age-band columns in OWID's archived IHME suicide file are scrambled across years (Japan's 15–19 rate jumps between 5 and 34). Only age-standardised rates are charted. For youth rates, use national vital statistics.</p></div>
+</div>
+<p class="src">Data: Our World in Data archive, <a href="https://github.com/owid/owid-datasets">github.com/owid/owid-datasets</a> (CC BY), each series credited to its original source. The tidy file behind this page (<code>series_long.csv</code>) feeds a Shiny version. Japan-focused companion: <a href="japan/">Japan Youth Trends Workbench</a>.</p>
+</div></section>
+
+<script>
+{
+const C=['#d6127e','#a8551b','#1f77b4','#2a9d8f','#6a4c93','#e9a03b','#13242e'];
+const BOOK={BA:'Better Angels',EN:'Enlightenment Now',AG:'Anxious Generation'};
+const OW='https://ourworldindata.org/';
+const SUP='https://www.anxiousgeneration.com/research/the-evidence';
+const EXT=[
+['AG','Ch. 1 — The Surge of Suffering','Major depressive episode, US ages 12–17','SAMHSA, NSDUH','https://www.samhsa.gov/data/'],
+['AG','Ch. 1','Self-harm emergency visits, girls 10–14','CDC WISQARS','https://wisqars.cdc.gov/'],
+['AG','Ch. 1','Suicide rates by age band, US','CDC WONDER','https://wonder.cdc.gov/'],
+['AG','Ch. 1','International teen mental health trends','Haidt & Rausch, Global Adolescent Mental Health review','https://docs.google.com/document/d/1qzEt0ub4iqAEm5k-GMrboFDZPsR9vOMqCUdEXPjda8A/edit'],
+['AG','Ch. 1–8','Every chart datapoint, by chapter','The Anxious Generation, online supplements','https://www.anxiousgeneration.com/research/the-evidence'],
+['AG','Ch. 2–4','Time spent with friends in person','US BLS, American Time Use Survey','https://www.bls.gov/tus/'],
+['AG','Ch. 2','Free play and mental health (studies)','Free Play and Mental Health: A Collaborative Review','https://docs.google.com/document/d/1-JhlVG829LVOJVViPkmciBulGUyXr0h0zA4XkjpQ7Ws/edit'],
+['AG','Ch. 5','Teen smartphone ownership; “almost constantly” online','Pew Research Center','https://www.pewresearch.org/internet/'],
+['AG','Ch. 5–7','Loneliness, social media hours, meaning (12th graders)','Monitoring the Future; After Babel merge scripts on GitHub','https://github.com/AfterBabel/Monitoring-the-Future-2026'],
+['AG','Ch. 5','School loneliness, 15-year-olds, 37+ countries','OECD PISA student questionnaire','https://www.oecd.org/en/about/programmes/pisa.html'],
+['AG','Ch. 7','What is happening to boys','What Is Happening to Boys? A Collaborative Review','https://docs.google.com/document/d/1Fcio_tkbnNkmCi1nsHGiTLinFqdLJJlAtCzmec-Ss4s/edit'],
+['AG','Ch. 7–8','Adolescent test scores after 2012','What Is Happening to Adolescent Educational Performance?','https://docs.google.com/document/d/1Y_5MT5tLB1lk3babUQIe2org4g-uF4WkE9XzseSWZtk/edit'],
+['AG','Ch. 10–11','Phone-free schools evidence','The Effects of Phone-Free Schools: A Collaborative Review','https://docs.google.com/document/d/1uBKqzszvrUm6eK4-TbcEGKsYBPrvaxO8IbMh3v7JLJU/edit'],
+['AG','All','Dataset index across countries','Haidt lab mental health dataset repository (spreadsheet)','https://docs.google.com/spreadsheets/d/1M12uKzg9UJDZ3W-ktNeTXBywZC8HNgBpsBY1JmPg-QU/edit'],
+['BA','Ch. 2','Violent death rates, state vs. non-state (data review)','OWID data review of Pinker\'s sources',OW+'ethnographic-and-archaeological-evidence-on-violent-deaths'],
+['BA','Ch. 5','Great-power wars and battle deaths since 1500','Levy; Brecke Conflict Catalog; Correlates of War','https://correlatesofwar.org/'],
+['BA','Ch. 6','Civil wars, one-sided violence, genocide since 1989','Uppsala Conflict Data Program','https://ucdp.uu.se/'],
+['BA','Ch. 6','Terrorism deaths','Global Terrorism Database (START)','https://www.start.umd.edu/gtd/'],
+['BA','Ch. 4','Executions and abolition, US','Death Penalty Information Center','https://deathpenaltyinfo.org/'],
+['BA','Ch. 7','Rape and domestic violence, US','BJS National Crime Victimization Survey','https://bjs.ojp.gov/'],
+['BA','Ch. 7','Lynchings, hate crimes, LGBT rights','OWID topic page on LGBT+ rights',OW+'lgbt-rights'],
+['EN','Ch. 7','Famine deaths; undernourishment','OWID famines topic',OW+'famines'],
+['EN','Ch. 8','GDP per capita since 1 CE','Maddison Project Database','https://www.rug.nl/ggdc/historicaldevelopment/maddison/'],
+['EN','Ch. 9','Income inequality, top shares','World Inequality Database','https://wid.world/'],
+['EN','Ch. 10','Emissions, pollution, forests','OWID CO₂ and greenhouse gas emissions',OW+'co2-and-greenhouse-gas-emissions'],
+['EN','Ch. 13','Terrorism deaths','OWID terrorism topic',OW+'terrorism'],
+['EN','Ch. 14','Democracy (V-Dem, Polity, Regimes of the World)','V-Dem Institute','https://v-dem.net/'],
+['EN','Ch. 17','Time use, leisure, household chores','OWID time use topic',OW+'time-use'],
+['EN','Ch. 18','Loneliness and social connection','OWID loneliness topic',OW+'loneliness-and-social-connections'],
+['EN','Ch. 18','Happiness, current data by age group','World Happiness Report','https://worldhappiness.report/']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=[],book='All',cur=null,sel={},mode='abs',logy=false;
+const items=()=>[...S.map(s=>({id:s.id,books:s.books,ch:s.ch,title:s.title,src:s.source,emb:true})),...EXT.map((e,i)=>({id:'x'+i,books:e[0],ch:e[1],title:e[2],src:e[3],url:e[4],emb:false}))];
+function bookChips(){$('#books').innerHTML=['All','BA','EN','AG'].map(b=>`<button class="chip" aria-pressed="${b===book}" data-b="${b}">${b==='All'?'All three':BOOK[b]}</button>`).join('')}
+function list(){const q=$('#q').value.toLowerCase();const it=items().filter(x=>(book==='All'||x.books.includes(book))&&(x.title+x.ch+x.src).toLowerCase().includes(q));
+$('#list').innerHTML=it.map(x=>`<li><button data-id="${x.id}" aria-current="${x.id===cur}"><span class="dot${x.emb?'':' ext'}"></span><span>${esc(x.title)}<small>${x.books.split(' ').map(b=>BOOK[b]).join(' · ')} — ${esc(x.ch)}</small></span></button></li>`).join('')||'<li class="status" style="padding:10px">No match.</li>'}
+function ledger(){$('#ledger tbody').innerHTML=items().sort((a,b)=>a.books.localeCompare(b.books)).map(x=>`<tr><td>${x.books.split(' ').map(b=>BOOK[b]).join(', ')}</td><td>${esc(x.ch)}</td><td><a href="#${x.id}">${esc(x.title)}</a></td><td>${x.emb?esc(x.src):`<a href="${x.url}">${esc(x.src)}</a>`}</td><td>${x.emb?'Charted':'Link'}</td></tr>`).join('')}
+function show(id){const s=S.find(x=>x.id===id);cur=id;list();
+if(!s){const x=items().find(z=>z.id===id);if(!x)return;$('#sheet').innerHTML=`<div class="ext-card"><p class="meta">${x.books.split(' ').map(b=>BOOK[b]).join(' · ')} — ${esc(x.ch)}</p><h2>${esc(x.title)}</h2><p class="claim">This series is not openly redistributable as a file, or sits in a live Google Sheet, so it is mapped rather than charted. Source: ${esc(x.src)}.</p><a class="go" href="${x.url}">Open the source</a></div>`;return}
+if(!sel[id])sel[id]=[...s.defaults];
+const ents=Object.keys(s.data).sort();const bar=s.kind==='bar';
+$('#sheet').innerHTML=`<p class="meta">${s.books.split(' ').map(b=>BOOK[b]).join(' · ')} — ${esc(s.ch)}</p><h2>${esc(s.title)}</h2>${s.claim?`<p class="claim">${esc(s.claim)}</p>`:''}
+${bar?'':`<div class="ctrl"><select id="add" aria-label="Add a country or region"><option value="">Add country or region…</option>${ents.filter(e=>!sel[id].includes(e)).map(e=>`<option>${esc(e)}</option>`).join('')}</select>${s.data.Japan&&!sel[id].includes('Japan')?'<button id="jp">+ Japan</button>':''}<button id="mode">${mode==='abs'?'Index to first common year':'Show actual values'}</button><button id="log">${logy?'Linear scale':'Log scale'}</button><button id="copy">Copy CSV</button></div>
+<div id="ents" class="chips" style="margin-bottom:8px">${sel[id].map((e,i)=>`<span class="ent"><i style="background:${C[i%C.length]}"></i>${esc(e)}<button data-rm="${esc(e)}" aria-label="Remove ${esc(e)}">×</button></span>`).join('')}</div>`}
+${bar?`<div class="bars" id="bars"></div>`:`<div class="fig" id="fig"><svg id="svg" role="img" aria-label="${esc(s.title)}"></svg><div class="tip" id="tip"></div></div>`}
+<p class="src"><b>Unit:</b> ${esc(mode==='idx'&&!bar?'index, first common year = 100':s.unit)} · <b>Source:</b> ${esc(s.source)} · <a href="${s.repo}">data file</a></p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}`;
+if(bar){const r=Object.entries(s.data).map(([e,p])=>[e,p[0][1]]).sort((a,b)=>b[1]-a[1]);const m=r[0][1];$('#bars').innerHTML=r.map(([e,v])=>`<div class="bar"><span>${esc(e)}</span><div style="width:${v/m*100}%"></div><span>${v}</span></div>`).join('');return}
+draw()}
+function prep(){const s=S.find(x=>x.id===cur);let ser=sel[cur].filter(e=>s.data[e]).map(e=>({e,p:s.data[e]}));
+if(mode==='idx'){const y0=Math.max(...ser.map(x=>x.p[0][0]));ser=ser.map(x=>{const b=x.p.find(q=>q[0]>=y0);return{e:x.e,p:x.p.filter(q=>q[0]>=b[0]).map(q=>[q[0],b[1]?q[1]/b[1]*100:null]).filter(q=>q[1]!=null)}})}return ser}
+let ro;function draw(){const svg=$('#svg');if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight,sm=W<520;const ser=prep();
+const P={l:sm?40:56,r:sm?12:110,t:14,b:30};const xs=ser.flatMap(x=>x.p.map(q=>q[0])),ys=ser.flatMap(x=>x.p.map(q=>q[1])).filter(v=>!logy||v>0);
+if(!xs.length){svg.innerHTML='';return}
+let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0--;x1++}let y0=logy?Math.min(...ys):Math.min(0,...ys),y1=Math.max(...ys);if(y0===y1)y1=y0+1;
+const T=v=>logy?Math.log10(v):v,X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(T(y)-T(y0))/(T(y1)-T(y0))*(H-P.t-P.b);
+const tk=[];if(logy){for(let k=Math.floor(Math.log10(y0));k<=Math.ceil(Math.log10(y1));k++)tk.push(10**k)}else{const st=nice((y1-y0)/(sm?4:6));for(let v=Math.ceil(y0/st)*st;v<=y1+1e-9;v+=st)tk.push(+v.toFixed(6))}
+const xt=[];const xs2=nice((x1-x0)/(sm?4:7));for(let v=Math.ceil(x0/xs2)*xs2;v<=x1;v+=xs2)xt.push(v);
+let g=tk.filter(v=>v>=y0&&v<=y1).map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${tf(v)}</text>`).join('');
+g+=xt.map(v=>`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`).join('');
+const lab=[];ser.forEach((x,i)=>{const c=C[i%C.length];const pts=x.p.filter(q=>!logy||q[1]>0);if(!pts.length)return;const d=pts.map((q,j)=>(j?'L':'M')+X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join('');
+g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="${x.e==='Japan'?3:2}" stroke-linejoin="round"/>`+(pts.length<40?pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="2.5" fill="${c}"/>`).join(''):'');
+const L=pts[pts.length-1];lab.push({y:Y(L[1]),x:X(L[0]),t:x.e,c})});
+if(!sm){lab.sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<14)lab[i].y=lab[i-1].y+14;g+=lab.map(l=>`<text x="${l.x+6}" y="${l.y+4}" font-size="12" font-weight="600" fill="${l.c}">${esc(l.t.length>16?l.t.slice(0,15)+'…':l.t)}</text>`).join('')}
+g+=`<line id="hl" y1="${P.t}" y2="${H-P.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/>`;svg.innerHTML=g;
+svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),yr=Math.round(x0+(ev.clientX-r.left-P.l)/(W-P.l-P.r)*(x1-x0));const tip=$('#tip');
+const rows=ser.map((x,i)=>{let b=null;for(const q of x.p)if(!b||Math.abs(q[0]-yr)<Math.abs(b[0]-yr))b=q;return b&&Math.abs(b[0]-yr)<=Math.max(2,(x1-x0)/40)?`<span style="color:${C[i%C.length]}">●</span> ${esc(x.e)}: ${fmt(b[1])} (${b[0]})`:''}).filter(Boolean);
+if(!rows.length){tip.style.display='none';return}tip.innerHTML=rows.join('<br>');tip.style.display='block';const px=ev.clientX-r.left;tip.style.left=Math.min(px+12,W-tip.offsetWidth-4)+'px';tip.style.top='8px';const hl=$('#hl');hl.setAttribute('x1',X(Math.max(x0,Math.min(x1,yr))));hl.setAttribute('x2',X(Math.max(x0,Math.min(x1,yr))));hl.setAttribute('visibility','visible')};
+svg.onpointerleave=()=>{$('#tip').style.display='none';$('#hl')?.setAttribute('visibility','hidden')}}
+function tf(v){return Math.abs(v)>=1e4?(v/1e3).toFixed(0)+'k':+v.toFixed(4)+''}
+function nice(r){const p=10**Math.floor(Math.log10(r||1)),f=r/p;return(f<1.5?1:f<3?2:f<7?5:10)*p}
+function fmt(v){const a=Math.abs(v);return a>=1e4?(v/1e3).toFixed(0)+'k':a>=100?v.toFixed(0):a>=10?v.toFixed(1):v.toFixed(2).replace(/\.?0+$/,'')}
+document.addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;
+if(t.dataset.b){book=t.dataset.b;bookChips();list()}
+else if(t.dataset.id){location.hash=t.dataset.id}
+else if(t.dataset.rm){sel[cur]=sel[cur].filter(e=>e!==t.dataset.rm);show(cur)}
+else if(t.id==='jp'){sel[cur].push('Japan');show(cur)}
+else if(t.id==='mode'){mode=mode==='abs'?'idx':'abs';show(cur)}
+else if(t.id==='log'){logy=!logy;show(cur)}
+else if(t.id==='copy'){const s=S.find(x=>x.id===cur);const rows=['entity,year,value',...sel[cur].flatMap(e=>(s.data[e]||[]).map(q=>`"${e}",${q[0]},${q[1]}`))].join('\n');try{await navigator.clipboard.writeText(rows);t.textContent='Copied'}catch(e){t.textContent='Copy blocked'}setTimeout(()=>t.textContent='Copy CSV',1500)}});
+document.addEventListener('change',ev=>{if(ev.target.id==='add'&&ev.target.value){sel[cur].push(ev.target.value);show(cur)}});
+$('#q').addEventListener('input',list);
+function route(){const h=decodeURIComponent(location.hash.slice(1));show(items().some(x=>x.id===h)?h:'lifeexp')}
+window.addEventListener('hashchange',route);
+bookChips();
+(async()=>{try{const r=await fetch('series.json');const rd=r.body.getReader();let n=0,ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;$('#status').textContent=`Loading series… ${(n/1024).toFixed(0)} KB`}
+S=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));$('#f1').textContent=S.length;$('#f2').textContent=EXT.length;ledger();route();
+ro=new ResizeObserver(()=>draw());ro.observe($('#sheet'))}catch(e){$('#status').textContent='Could not load series.json: '+e.message}})();
+}
+</script>
+</body></html>

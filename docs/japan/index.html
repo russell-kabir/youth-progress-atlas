@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Youth Trends Workbench</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working lab notebook for a co-authored review — exact, calm, bilingual where it matters.
+   IDEA: the companion sheet to the Progress and Youth Atlas: Japan's series laid against a 2012 break line.
+   PICTURE: one large trend chart with the break year marked and before/after slopes drawn on it.
+   COLOUR/TYPE: survey-map card shared with the atlas (sea, land, brown, magenta = Japan); Overpass + Noto Sans JP.
+   LAYOUT: chart and break statistics first; then source map, outlet crosswalk, post planner. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#12303c);--ink:light-dark(#13242e,#e6efe9);--mute:light-dark(#4f6470,#9fb3ba);--brown:light-dark(#a8551b,#e09a62);--mag:light-dark(#d6127e,#ff5fae);--line:light-dark(#d9dccb,#23404c);--card:light-dark(#ffffff,#11262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brown)}h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,3.5vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<style>
+.top{background:var(--sea)}.top h1{font-size:clamp(30px,4.4vw,48px);font-weight:800;max-width:24ch}
+.lede{max-width:72ch;margin:12px 0 0;font-size:17px}
+nav.scroll{display:flex;gap:6px;margin-top:16px;white-space:nowrap}
+nav.scroll a{padding:8px 14px;border-radius:999px;background:var(--bg);text-decoration:none;color:var(--ink);font-size:15px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Did Japan's youth follow the post-2012 pattern? A workbench for the Japanese review</h1>
+<p class="lede">Companion to the <a href="../"><i>Progress and Youth Data Atlas</i></a>. Load the series from <i>The Coddling of the Japanese Mind?</i> sheets (or any tidy CSV), mark the break year, and read before/after slopes directly. The page then maps each <i>Anxious Generation</i> indicator to its Japanese counterpart and turns one finding into drafts for Substack, Psychology Today and the 教英ブログ.</p>
+<nav class="scroll" aria-label="Sections"><a href="#bench">Workbench</a><a href="#sources">US ⇄ Japan sources</a><a href="#crosswalk">Outlet crosswalk</a><a href="#planner">Post planner</a><a href="#outline">Substack outline</a></nav>
+</div></header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:start}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+.ctrl label{display:grid;font-size:13px;color:var(--mute);gap:2px}
+.ctrl select,.ctrl input,.btn{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}
+.btn{cursor:pointer}.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.stat b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat span{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed=false]{opacity:.45}.chip i{width:10px;height:10px;border-radius:50%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:6px;white-space:nowrap;display:none}
+textarea{width:100%;min-height:140px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:10px;font:14px/1.5 ui-monospace,monospace}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.small{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="bench"><div class="wrap">
+<div class="ctrl">
+<label>Indicator<select id="ind"></select></label>
+<label>Break year<input id="brk" type="number" value="2012" min="1950" max="2030" style="width:7em"></label>
+<label>Window before break (yrs)<input id="win" type="number" value="8" min="2" max="40" style="width:6em"></label>
+<button class="btn" id="idx">Index to break year</button>
+</div>
+<div class="chips" id="groups" aria-label="Groups shown"></div>
+<div class="bench">
+<div><div class="fig" id="fig"><svg id="svg" role="img" aria-label="Trend chart with break year"></svg><div class="tip" id="tip"></div></div>
+<p class="small" id="srcline"></p>
+<p class="small" id="sample">Pre-loaded: Japan, US, South Korea and UK series from the OWID archive (life satisfaction, age-standardised suicide, violence, attitudes). Replace them with your review's sheets below.</p></div>
+<aside id="stats" aria-live="polite"></aside>
+</div>
+<details open><summary>Load your own data (CSV: indicator, group, year, value, source)</summary>
+<p class="small">Export a tab from the Japanese collaborative-review spreadsheet in long form, one row per point. Groups can be sexes, school levels, ages or countries. Uploading adds to what is loaded; nothing leaves your browser.</p>
+<div class="ctrl"><input type="file" id="file" accept=".csv,text/csv" class="btn"><button class="btn dark" id="paste">Add pasted rows</button><button class="btn" id="clear">Clear my rows</button><button class="btn" id="tmpl">Copy template</button></div>
+<textarea id="ta" spellcheck="false" placeholder="indicator,group,year,value,source&#10;Student suicides (MEXT count),Elementary+JHS+HS,2012,...,MEXT 問題行動・不登校調査"></textarea>
+<p class="small" id="msg"></p>
+</details>
+</div></section>
+
+<style>
+.alt{background:var(--sea)}.band h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--bg)}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute);font-weight:600}
+.tag{font-size:12px;border-radius:999px;padding:2px 8px;white-space:nowrap;background:var(--sea)}
+.tag.gap{background:var(--mag);color:#fff}
+</style>
+<section class="band alt" id="sources"><div class="wrap">
+<h2>Each Anxious Generation indicator, and where Japan measures it</h2>
+<p style="max-width:72ch">Japan's best youth series come from administrative counts and triennial or five-yearly surveys, not annual self-report panels like NSDUH or Monitoring the Future. That shapes what a Japanese "2012 break" can show. Gaps are marked.</p>
+<div class="scroll"><table class="tbl stack"><thead><tr><th>AG chapter</th><th>US indicator (source)</th><th>Japanese counterpart</th><th>Cadence</th><th>Fit</th></tr></thead><tbody id="map"></tbody></table></div>
+<p class="small">Portals: <a href="https://www.e-stat.go.jp/">e-Stat 政府統計の総合窓口</a> · <a href="https://www.mext.go.jp/">文部科学省</a> · <a href="https://www.cfa.go.jp/">こども家庭庁</a> · <a href="https://www.mhlw.go.jp/">厚生労働省</a> · <a href="https://www.npa.go.jp/">警察庁</a> · <a href="https://www.oecd.org/en/about/programmes/pisa.html">OECD PISA</a></p>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.col h3{font-size:20px;margin-bottom:4px}.col ul{padding-left:18px;margin:8px 0 0}.col li{margin-bottom:6px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0 6px;counter-reset:s}
+.flow div{border-top:4px solid var(--mag);padding-top:8px;font-size:15px}
+.flow b{display:block}
+</style>
+<section class="band" id="crosswalk"><div class="wrap">
+<h2>One analysis, three readerships</h2>
+<p style="max-width:72ch">The same Japanese series can carry three pieces if each outlet gets a different job: Substack carries the evidence, Psychology Today carries one finding and what to do about it, the 教英ブログ carries the method in Japanese for students.</p>
+<div class="flow"><div><b>1 · Workbench</b>Break-year slopes and figures for each series</div><div><b>2 · Substack (anchor)</b>Full evidence, all figures, co-authored</div><div><b>3 · Psychology Today</b>One finding, links back to the anchor</div><div><b>4 · 教英ブログ</b>Japanese, method-first, one chart</div><div><b>5 · Classroom</b>Positive Education Japan/SEL week; problem set</div></div>
+<div class="cols" style="margin-top:14px">
+<div class="col"><h3>Substack with Haidt & Rausch</h3><p class="small">Readers: parents, educators, researchers following the international series.</p><ul><li>Question-led title in the series' style (“The Coddling of the Japanese Mind?”).</li><li>Every figure sourced to the agency table and year; data sheet linked.</li><li>Lead with where Japan <i>departs</i> from the Anglosphere, not only where it matches.</li><li>Close with alternative explanations (2020 school closures, reporting changes, economic cycle).</li></ul></div>
+<div class="col"><h3>Psychology Today</h3><p class="small">Readers: general public and clinicians; editors favour applied takeaways.</p><ul><li>One finding per post; 3 key-point bullets up top.</li><li>Plain-language effect sizes (“about 1 in X”, % change) rather than slopes.</li><li>Cultural-psychology angle is your niche: why Japan is a useful test case.</li><li>Link to the Substack piece for the full evidence.</li></ul></div>
+<div class="col"><h3>教英ブログ (Japanese)</h3><p class="small">Readers: 教英 students, prospective students, teachers-in-training.</p><ul><li>日本語で、グラフ1枚・データの読み方を中心に。</li><li>“How a researcher checks a claim”: break year, comparison group, source.</li><li>Tie to English-teacher work: phones in class, students' wellbeing.</li><li>Invite students to the lab's problem sets and the workbench.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.planner{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.draft{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.draft h3{font-size:18px}.draft pre{white-space:pre-wrap;font:15px/1.6 Overpass,"Noto Sans JP",sans-serif;margin:0;flex:1}
+</style>
+<section class="band alt" id="planner"><div class="wrap">
+<h2>Post planner: the current chart as three openings</h2>
+<p style="max-width:72ch">Drafted from the indicator, group and break year selected in the workbench, with the numbers computed above. They are starting scaffolds; check each number against the source table before publishing.</p>
+<div class="planner" id="drafts"></div>
+</div></section>
+
+<style>.ol{counter-reset:o;list-style:none;padding:0;max-width:80ch}.ol li{padding:12px 0;border-bottom:1px solid var(--line)}.ol b{display:block;font-size:18px}</style>
+<section class="band" id="outline"><div class="wrap">
+<h2>A Substack outline that the workbench can fill</h2>
+<ol class="ol">
+<li><b>The puzzle</b>Japan adopted smartphones on a similar timeline to the US, yet its youth mental-health story is told differently at home. Which way do the post-2012 series point?</li>
+<li><b>What the Anglosphere data show</b>One paragraph and one figure, linking to the existing collaborative reviews.</li>
+<li><b>Japan's administrative signals</b>Student suicides, 不登校, bullying recognitions, violence at school (MEXT), each with its break-year slope from the workbench.</li>
+<li><b>Japan's survey signals</b>K6 distress by age (国民生活基礎調査), smartphone and internet hours (こども家庭庁), loneliness (内閣官房), PISA belonging.</li>
+<li><b>Where Japan does not fit</b>Indicators that stayed flat or fell; reporting-definition changes (e.g., MEXT's bullying definition in 2013) that create artificial breaks.</li>
+<li><b>Rival explanations</b>Pandemic closures, economic conditions, changes in counting, and the US-centric framing of “coddling.”</li>
+<li><b>What would test it</b>Prefecture-level variation in phone policies; the new data the review still needs.</li>
+</ol>
+<p class="small">Data note: the OWID archive's age-band suicide columns are scrambled across years; only age-standardised rates are pre-loaded. Youth rates should come from 人口動態統計 or 自殺統計.</p>
+</div></section>
+
+<script>
+{
+const C={Japan:'#d6127e','United States':'#1f77b4','South Korea':'#2a9d8f','United Kingdom':'#a8551b'};const PAL=['#6a4c93','#e9a03b','#13242e','#2a9d8f','#1f77b4'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAP=[
+['Ch. 1','Teen depression, major depressive episode (NSDUH)','K6 psychological distress by age — 国民生活基礎調査 (MHLW); outpatient mood disorders — 患者調査','3 yrs','partial'],
+['Ch. 1','Suicide, ages 10–14 and 15–19 (CDC WONDER)','人口動態統計 deaths by cause and age (MHLW); 自殺統計 (NPA); student suicides — 問題行動・不登校調査 (MEXT)','annual','good'],
+['Ch. 1','Self-harm ER visits, girls 10–14 (CDC WISQARS)','No national ED surveillance; partial proxies: 救急搬送 data for overdoses (FDMA), hospital studies','—','gap'],
+['Ch. 1','Anxiety diagnoses, college students (ACHA, Healthy Minds)','Campus health-centre surveys; 全国大学メンタルヘルス研究会 reports','varies','partial'],
+['Ch. 2–4','Time with friends in person (ATUS)','社会生活基本調査 (Statistics Bureau, time use); NHK 国民生活時間調査','5 yrs','good'],
+['Ch. 2–3','Free play, independent mobility (Let Grow, surveys)','子どもの生活と学びに関する親子調査 (Benesse × U. Tokyo panel)','annual','partial'],
+['Ch. 5','Smartphone ownership, hours online (Pew)','青少年のインターネット利用環境実態調査 (こども家庭庁, formerly Cabinet Office)','annual','good'],
+['Ch. 5','School loneliness / belonging (PISA)','PISA Japan sample; 人々のつながりに関する基礎調査 (Cabinet Secretariat, from 2021)','3 yrs / annual','good'],
+['Ch. 5–7','Loneliness, meaning, social media (Monitoring the Future)','我が国と諸外国の若者の意識に関する調査; こども・若者の意識と生活に関する調査 (こども家庭庁)','irregular','partial'],
+['Ch. 7','Boys: school disengagement, gaming','不登校 counts by sex (MEXT); gaming-disorder surveys (久里浜医療センター)','annual / irregular','partial'],
+['Ch. 8','Test scores after 2012 (NAEP, PISA)','PISA, TIMSS; 全国学力・学習状況調査 (also asks phone and game hours)','annual / 3–4 yrs','good'],
+['Ch. 8','Physical activity, sleep','全国体力・運動能力、運動習慣等調査 (Japan Sports Agency); myopia in 学校保健統計','annual','good']];
+$('#map').innerHTML=MAP.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${r[3]}</td><td><span class="tag${r[4]==='gap'?' gap':''}">${r[4]}</span></td></tr>`).join('');
+let base=[],mine=[],off={},idx=false;
+try{mine=JSON.parse(localStorage.getItem('jw-rows')||'[]')}catch(e){}
+function parse(txt){const out=[];const lines=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!lines.length)return out;
+const cells=l=>{const r=[];let c='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'&&l[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else c+=ch}r.push(c);return r};
+const h=cells(lines[0]).map(x=>x.trim().toLowerCase());const hi=k=>h.indexOf(k);const has=hi('indicator')>=0;
+for(const l of lines.slice(has?1:0)){const c=cells(l);const g=k=>c[has?hi(k):['indicator','group','year','value','source'].indexOf(k)]||'';const y=+g('year'),v=parseFloat(String(g('value')).replace(/,/g,''));if(g('indicator')&&isFinite(y)&&isFinite(v))out.push({i:g('indicator').trim(),g:(g('group')||'All').trim(),y,v,s:g('source').trim()})}return out}
+const all=()=>[...mine,...base];
+function inds(){const s=[...new Set(all().map(r=>r.i))];const cur=$('#ind').value;$('#ind').innerHTML=s.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')}
+function series(){const i=$('#ind').value;const m={};for(const r of all())if(r.i===i)(m[r.g]=m[r.g]||{})[r.y]=r;return Object.entries(m).map(([g,o])=>({g,p:Object.values(o).sort((a,b)=>a.y-b.y)}))}
+function col(g,k){return C[g]||PAL[k%PAL.length]}
+function ols(p){const n=p.length;if(n<2)return null;const mx=p.reduce((a,q)=>a+q.y,0)/n,my=p.reduce((a,q)=>a+q.v,0)/n;let sxx=0,sxy=0;for(const q of p){sxx+=(q.y-mx)**2;sxy+=(q.y-mx)*(q.v-my)}return sxx?{b:sxy/sxx,a:my-sxy/sxx*mx,n}:null}
+function stat(s){const B=+$('#brk').value,W=+$('#win').value;const pre=s.p.filter(q=>q.y>=B-W&&q.y<=B),post=s.p.filter(q=>q.y>=B);const at=s.p.reduce((b,q)=>!b||Math.abs(q.y-B)<Math.abs(b.y-B)?q:b,null);const last=s.p[s.p.length-1];
+return{pre:ols(pre),post:ols(post),at,last,pct:at&&at.v?(last.v/at.v-1)*100:null}}
+function f(v,d=2){return v==null||!isFinite(v)?'—':Math.abs(v)>=100?v.toFixed(0):(+v.toFixed(d)).toString()}
+let ro;function draw(){const svg=$('#svg');const W=svg.clientWidth,H=svg.clientHeight,sm=W<520;const B=+$('#brk').value;
+let S=series().filter(s=>!off[s.g]);if(idx)S=S.map(s=>{const st=stat(s);return{g:s.g,p:st.at&&st.at.v?s.p.map(q=>({...q,v:q.v/st.at.v*100})):[]}});
+const P={l:sm?40:52,r:sm?10:112,t:16,b:30};const xs=S.flatMap(s=>s.p.map(q=>q.y)),ys=S.flatMap(s=>s.p.map(q=>q.v));if(!xs.length){svg.innerHTML='<text x="20" y="40" fill="var(--mute)">No data for this selection.</text>';return}
+let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0--;x1++}let y0=Math.min(0,...ys),y1=Math.max(...ys);if(y1===y0)y1++;
+const X=x=>P.l+(x-x0)/(x1-x0)*(W-P.l-P.r),Y=y=>H-P.b-(y-y0)/(y1-y0)*(H-P.t-P.b);
+const nice=r=>{const p=10**Math.floor(Math.log10(r||1)),q=r/p;return(q<1.5?1:q<3?2:q<7?5:10)*p};
+let g='';const st=nice((y1-y0)/(sm?4:6));for(let v=Math.ceil(y0/st)*st;v<=y1+1e-9;v+=st)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${+v.toFixed(4)}</text>`;
+const xs2=nice((x1-x0)/(sm?4:7));for(let v=Math.ceil(x0/xs2)*xs2;v<=x1;v+=xs2)g+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${v}</text>`;
+if(B>=x0&&B<=x1)g+=`<rect x="${X(B)}" y="${P.t}" width="${W-P.r-X(B)}" height="${H-P.t-P.b}" fill="var(--sea)" opacity=".45"/><line x1="${X(B)}" x2="${X(B)}" y1="${P.t}" y2="${H-P.b}" stroke="var(--brown)" stroke-width="2"/><text x="${X(B)+6}" y="${P.t+14}" font-size="12" font-weight="600" fill="var(--brown)">${B}</text>`;
+const all0=series();const lab=[];S.forEach(s=>{const k=all0.findIndex(z=>z.g===s.g),c=col(s.g,k);if(!s.p.length)return;
+g+=`<path d="${s.p.map((q,j)=>(j?'L':'M')+X(q.y).toFixed(1)+','+Y(q.v).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${s.g==='Japan'?3:2}"/>`+(s.p.length<45?s.p.map(q=>`<circle cx="${X(q.y)}" cy="${Y(q.v)}" r="2.5" fill="${c}"/>`).join(''):'');
+const t=stat(s);[[t.pre,B-+$('#win').value,B],[t.post,B,s.p[s.p.length-1].y]].forEach(([m,a,b])=>{if(m&&b>a)g+=`<line x1="${X(a)}" y1="${Y(m.a+m.b*a)}" x2="${X(b)}" y2="${Y(m.a+m.b*b)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4" opacity=".9"/>`});
+const L=s.p[s.p.length-1];lab.push({x:X(L.y),y:Y(L.v),t:s.g,c})});
+if(!sm){lab.sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<14)lab[i].y=lab[i-1].y+14;g+=lab.map(l=>`<text x="${l.x+6}" y="${l.y+4}" font-size="12" font-weight="600" fill="${l.c}">${esc(l.t.length>16?l.t.slice(0,15)+'…':l.t)}</text>`).join('')}
+svg.innerHTML=g;
+svg.onpointermove=ev=>{const r=svg.getBoundingClientRect(),yr=Math.round(x0+(ev.clientX-r.left-P.l)/(W-P.l-P.r)*(x1-x0));const rows=S.map(s=>{const q=s.p.find(z=>z.y===yr);return q?`${esc(s.g)}: ${f(q.v)}`:''}).filter(Boolean);const tip=$('#tip');if(!rows.length){tip.style.display='none';return}tip.innerHTML=`<b>${yr}</b><br>`+rows.join('<br>');tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+12,W-tip.offsetWidth-4)+'px';tip.style.top='8px'};svg.onpointerleave=()=>$('#tip').style.display='none'}
+function render(){const S=series();$('#groups').innerHTML=S.map((s,k)=>`<button class="chip" data-g="${esc(s.g)}" aria-pressed="${!off[s.g]}"><i style="background:${col(s.g,k)}"></i>${esc(s.g)}</button>`).join('');
+const srcs=[...new Set(S.flatMap(s=>s.p.map(q=>q.s)).filter(Boolean))];$('#srcline').textContent='Source: '+(srcs.join('; ')||'not given')+'. Dashed lines: OLS slopes in the window before the break and from the break to the latest year.';
+$('#sample').style.display=mine.some(r=>r.i===$('#ind').value)?'none':'block';
+const B=+$('#brk').value;const vis=S.filter(s=>!off[s.g]);const focus=vis.find(s=>s.g==='Japan')||vis[0];
+$('#stats').innerHTML=focus?(()=>{const t=stat(focus);const ratio=t.pre&&t.post&&t.pre.b?t.post.b/t.pre.b:null;return`<div class="stat"><span>${esc(focus.g)}: change ${t.at?t.at.y:B}→${t.last.y}</span><b>${t.pct==null?'—':(t.pct>0?'+':'')+t.pct.toFixed(1)+'%'}</b><span>${f(t.at?.v)} → ${f(t.last.v)}</span></div>
+<div class="stat"><span>Slope per year, before vs. after ${B}</span><b>${f(t.pre?.b,3)} → ${f(t.post?.b,3)}</b><span>${ratio==null?'Need ≥2 points on each side.':ratio<0?'Direction reversed after the break.':`After-break slope is ${ratio.toFixed(1)}× the before slope.`} n = ${t.pre?.n||0} / ${t.post?.n||0}</span></div>
+${vis.filter(s=>s!==focus).slice(0,3).map(s=>{const u=stat(s);return`<div class="stat"><span>${esc(s.g)}</span><b style="font-size:22px">${u.pct==null?'—':(u.pct>0?'+':'')+u.pct.toFixed(1)+'%'}</b><span>slope ${f(u.pre?.b,3)} → ${f(u.post?.b,3)}</span></div>`}).join('')}`})():'<p class="small">Select a group.</p>';
+draw();drafts(focus)}
+function drafts(s){if(!s){$('#drafts').innerHTML='';return}const i=$('#ind').value,t=stat(s),B=+$('#brk').value;const up=t.pct>0,pc=t.pct==null?'?':Math.abs(t.pct).toFixed(0);const y1=t.at?.y??B,y2=t.last.y;
+const peers=series().filter(z=>z.g!==s.g&&!off[z.g]).map(z=>{const u=stat(z);return u.pct==null?'':`${z.g} ${u.pct>0?'+':''}${u.pct.toFixed(0)}%`}).filter(Boolean).join(', ');
+const D=[['Substack (anchor)',`Title: The Coddling of the Japanese Mind? What ${i.toLowerCase()} shows\n\nIn the Anglosphere, the youth indicators turned sharply around ${B}. Japan is a useful test: phones arrived on a similar timeline, but schooling, family life and public discourse differ. For ${s.g.toLowerCase()==='japan'?'Japan':s.g}, ${i.toLowerCase()} ${up?'rose':'fell'} ${pc}% from ${y1} to ${y2} (${f(t.at?.v)} → ${f(t.last.v)}). The yearly slope moved from ${f(t.pre?.b,3)} before ${B} to ${f(t.post?.b,3)} after.${peers?` Over the same span: ${peers}.`:''}\n\n[Figure: workbench chart, break at ${B}; source line]\n[Next: what else changed in ${B}–${y2}?]`],
+['Psychology Today',`Title: What Japan's ${i.toLowerCase()} can tell us about the phone-based childhood\n\nKey points\n• ${i} in ${s.g} ${up?'rose':'fell'} about ${pc}% between ${y1} and ${y2}.\n• ${t.pre&&t.post?(Math.sign(t.post.b)!==Math.sign(t.pre.b)?'The trend reversed direction after '+B+'.':Math.abs(t.post.b)>Math.abs(t.pre.b)?'The change sped up after '+B+'.':'The change slowed after '+B+'.'):'The before/after comparison needs more data points.'}\n• Comparing countries helps separate global technology shifts from local causes.\n\n[Opening anecdote from teaching in Japan → one chart → what parents and teachers can do → link to the Substack evidence post]`],
+['教英ブログ（日本語）',`タイトル：データで考える「スマホ世代」― 日本の${i}\n\n${y1}年から${y2}年にかけて、${s.g==='Japan'?'日本':s.g}の「${i}」は約${pc}％${up?'増加':'減少'}しました（${f(t.at?.v)} → ${f(t.last.v)}）。研究者はこうした数字を見るとき、①どの年を「区切り」にするか、②比較する国や集団は何か、③データの出典と定義は変わっていないか、を確認します。\n\n［グラフ1枚：${B}年に区切り線］\n［英語教師を目指す皆さんへ：授業とスマホ、生徒のウェルビーイング］`]];
+$('#drafts').innerHTML=D.map((d,k)=>`<div class="draft"><h3>${d[0]}</h3><pre id="d${k}">${esc(d[1])}</pre><button class="btn" data-copy="d${k}">Copy draft</button></div>`).join('')}
+function save(){try{localStorage.setItem('jw-rows',JSON.stringify(mine))}catch(e){}}
+function addRows(r,from){if(!r.length){$('#msg').textContent='No usable rows found. Check the header: indicator,group,year,value,source.';return}mine=[...mine,...r];save();inds();$('#ind').value=r[0].i;render();$('#msg').textContent=`Added ${r.length} rows from ${from}. ${new Set(r.map(x=>x.i)).size} indicator(s).`}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
+if(b.dataset.g!=null){off[b.dataset.g]=!off[b.dataset.g];render()}
+else if(b.id==='idx'){idx=!idx;b.textContent=idx?'Show actual values':'Index to break year';render()}
+else if(b.id==='paste')addRows(parse($('#ta').value),'pasted text');
+else if(b.id==='clear'){mine=[];save();inds();render();$('#msg').textContent='Your rows were cleared.'}
+else if(b.dataset.copy||b.id==='tmpl'){const t=b.id==='tmpl'?'indicator,group,year,value,source\n':$('#'+b.dataset.copy).textContent;const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Copy blocked'}setTimeout(()=>b.textContent=o,1400)}});
+$('#file').addEventListener('change',async e=>{const fl=e.target.files[0];if(fl)addRows(parse(await fl.text()),fl.name)});
+['ind','brk','win'].forEach(id=>$('#'+id).addEventListener('input',render));
+(async()=>{try{const r=await fetch('owid_japan_peers.csv');base=parse(await r.text())}catch(e){$('#msg').textContent='Could not load pre-loaded series.'}
+inds();if(!mine.length)$('#ind').value='Suicide rate, female, age-standardised';render();ro=new ResizeObserver(()=>draw());ro.observe($('#fig'))})();
+}
+</script>
+</body></html>
